@@ -4,6 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Documentación Equipo Biomédico</title>
+
   <style>
     body {
       font-family: Arial, sans-serif;
@@ -11,23 +12,29 @@
       background: #f4f6f8;
       color: #333;
     }
+
     header {
       background: #005b96;
       color: white;
       padding: 15px;
     }
+
     header h1 {
       margin: 0;
       font-size: 18px;
     }
+
     header p {
       margin: 5px 0 0;
       font-size: 14px;
     }
+
+    /* 🔹 TABS */
     .tabs {
       display: flex;
       background: #e0e0e0;
     }
+
     .tabs button {
       flex: 1;
       padding: 12px;
@@ -35,16 +42,19 @@
       background: #e0e0e0;
       font-weight: bold;
       cursor: pointer;
+      font-size: 14px;
     }
+
     .tabs button.active {
       background: #ffffff;
       border-bottom: 3px solid #005b96;
     }
+
     .content {
       padding: 15px;
     }
 
-    /* 🔘 TARJETAS CLICKEABLES */
+    /* 🔘 TARJETAS COMPLETAMENTE CLICKEABLES */
     .card {
       display: block;
       background: white;
@@ -55,11 +65,14 @@
       text-decoration: none;
       color: #005b96;
       font-weight: bold;
+      transition: background 0.2s;
     }
+
     .card:hover {
       background: #f0f3f7;
     }
 
+    /* 🔴 BOTÓN DE REPORTE */
     .report-btn {
       display: block;
       background: #c62828;
@@ -71,6 +84,7 @@
       font-weight: bold;
       font-size: 16px;
     }
+
     footer {
       text-align: center;
       font-size: 12px;
@@ -79,11 +93,12 @@
     }
   </style>
 </head>
+
 <body>
 
 <header>
   <h1 id="equipoNombre">Equipo Biomédico</h1>
-  <p id="equipoInfo">Placa: -- | Servicio: --</p>
+  <p id="equipoInfo">Placa: --</p>
 </header>
 
 <div class="tabs">
@@ -92,20 +107,25 @@
   <button onclick="showTab('reportes', event)">🛠️ Reportes</button>
 </div>
 
+<!-- ASISTENCIAL -->
 <div class="content" id="asistencial">
   <a id="guiaRapida" class="card" href="#" target="_blank">📄 Guía rápida</a>
   <a id="alarmas" class="card" href="#" target="_blank">🚨 Alarmas frecuentes</a>
   <a id="manual" class="card" href="#" target="_blank">📘 Manual de usuario</a>
 </div>
 
+<!-- AUDITORÍA -->
 <div class="content" id="auditoria" style="display:none">
   <a id="hojaVida" class="card" href="#" target="_blank">📑 Hoja de vida</a>
   <a id="mantenimiento" class="card" href="#" target="_blank">🧾 Certificados de mantenimiento</a>
   <a id="calibracion" class="card" href="#" target="_blank">📏 Calibraciones</a>
 </div>
 
+<!-- REPORTES -->
 <div class="content" id="reportes" style="display:none">
-  <a class="report-btn" href="https://keeper.qsystems.co:8443/mantenimiento/pages/login?to=%2Fdashboard%2Fanalytics" target="_blank">
+  <a class="report-btn"
+     href="https://keeper.qsystems.co:8443/mantenimiento/pages/login?to=%2Fdashboard%2Fanalytics"
+     target="_blank">
     📢 Reportar falla / Solicitar mantenimiento
   </a>
 </div>
@@ -120,7 +140,7 @@
     document.getElementById(tab).style.display = 'block';
 
     document.querySelectorAll('.tabs button').forEach(b => b.classList.remove('active'));
-    event.target.classList.add('active');
+    event.currentTarget.classList.add('active');
   }
 
   const params = new URLSearchParams(window.location.search);
