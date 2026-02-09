@@ -13,10 +13,30 @@
       color: #333;
     }
 
+    /* 🔝 BARRA DE LOGOS */
+    .top-logos {
+      background: #ffffff;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 40px;
+      padding: 15px 10px;
+      border-bottom: 1px solid #e0e0e0;
+      flex-wrap: wrap;
+    }
+
+    .top-logos img {
+      height: 55px;
+      max-width: 100%;
+      object-fit: contain;
+    }
+
+    /* HEADER AZUL */
     header {
       background: #005b96;
       color: white;
       padding: 15px;
+      text-align: center;
     }
 
     header h1 {
@@ -29,7 +49,7 @@
       font-size: 14px;
     }
 
-    /* 🔹 TABS */
+    /* TABS */
     .tabs {
       display: flex;
       background: #e0e0e0;
@@ -42,7 +62,6 @@
       background: #e0e0e0;
       font-weight: bold;
       cursor: pointer;
-      font-size: 14px;
     }
 
     .tabs button.active {
@@ -54,7 +73,7 @@
       padding: 15px;
     }
 
-    /* 🔘 TARJETAS COMPLETAMENTE CLICKEABLES */
+    /* TARJETAS */
     .card {
       display: block;
       background: white;
@@ -65,14 +84,13 @@
       text-decoration: none;
       color: #005b96;
       font-weight: bold;
-      transition: background 0.2s;
     }
 
     .card:hover {
       background: #f0f3f7;
     }
 
-    /* 🔴 BOTÓN DE REPORTE */
+    /* BOTÓN REPORTE */
     .report-btn {
       display: block;
       background: #c62828;
@@ -96,36 +114,41 @@
 
 <body>
 
+<!-- 🔝 LOGOS INSTITUCIONALES -->
+<div class="top-logos">
+  <img src="logos/instituto-corazon.png" alt="Instituto del Corazón">
+  <img src="logos/grupo-icor.png" alt="Grupo ICOR">
+  <img src="logos/clinica-ama.png" alt="Clínica AMA">
+</div>
+
+<!-- HEADER EQUIPO -->
 <header>
   <h1 id="equipoNombre">Equipo Biomédico</h1>
-  <p id="equipoInfo">Placa: --</p>
+  <p id="equipoInfo">Placa: -- | Servicio: --</p>
 </header>
 
+<!-- TABS -->
 <div class="tabs">
   <button class="active" onclick="showTab('asistencial', event)">👩‍⚕️ Asistencial</button>
   <button onclick="showTab('auditoria', event)">📋 Auditoría</button>
   <button onclick="showTab('reportes', event)">🛠️ Reportes</button>
 </div>
 
-<!-- ASISTENCIAL -->
+<!-- CONTENIDOS -->
 <div class="content" id="asistencial">
   <a id="guiaRapida" class="card" href="#" target="_blank">📄 Guía rápida</a>
   <a id="alarmas" class="card" href="#" target="_blank">🚨 Alarmas frecuentes</a>
   <a id="manual" class="card" href="#" target="_blank">📘 Manual de usuario</a>
 </div>
 
-<!-- AUDITORÍA -->
 <div class="content" id="auditoria" style="display:none">
   <a id="hojaVida" class="card" href="#" target="_blank">📑 Hoja de vida</a>
   <a id="mantenimiento" class="card" href="#" target="_blank">🧾 Certificados de mantenimiento</a>
   <a id="calibracion" class="card" href="#" target="_blank">📏 Calibraciones</a>
 </div>
 
-<!-- REPORTES -->
 <div class="content" id="reportes" style="display:none">
-  <a class="report-btn"
-     href="https://keeper.qsystems.co:8443/mantenimiento/pages/login?to=%2Fdashboard%2Fanalytics"
-     target="_blank">
+  <a class="report-btn" href="https://keeper.qsystems.co:8443/mantenimiento/pages/login?to=%2Fdashboard%2Fanalytics" target="_blank">
     📢 Reportar falla / Solicitar mantenimiento
   </a>
 </div>
@@ -140,15 +163,13 @@
     document.getElementById(tab).style.display = 'block';
 
     document.querySelectorAll('.tabs button').forEach(b => b.classList.remove('active'));
-    event.currentTarget.classList.add('active');
+    event.target.classList.add('active');
   }
 
   const params = new URLSearchParams(window.location.search);
   const placa = params.get('placa') || 'DESCONOCIDA';
-
   const basePath = `./documentos/${placa}`;
 
-  document.getElementById('equipoNombre').innerText = 'Equipo Biomédico';
   document.getElementById('equipoInfo').innerText = `Placa: ${placa}`;
 
   document.getElementById('guiaRapida').href = `${basePath}/asistencial/guia-rapida.pdf`;
